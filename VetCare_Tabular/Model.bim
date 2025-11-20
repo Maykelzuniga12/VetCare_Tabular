@@ -1,0 +1,240 @@
+{
+  "name": "SemanticModel",
+  "compatibilityLevel": 1600,
+  "model": {
+    "culture": "es-NI",
+    "dataSources": [
+      {
+        "type": "structured",
+        "name": "SQL/Maykel;DW_VETMOVIL",
+        "connectionDetails": {
+          "protocol": "tds",
+          "address": {
+            "server": "Maykel",
+            "database": "DW_VETMOVIL"
+          },
+          "authentication": null,
+          "query": null
+        },
+        "credential": {
+          "AuthenticationKind": "UsernamePassword",
+          "kind": "SQL",
+          "path": "maykel;DW_VETMOVIL",
+          "Username": "sa",
+          "EncryptConnection": false
+        }
+      }
+    ],
+    "tables": [
+      {
+        "name": "vw_DimensionCliente",
+        "columns": [
+          {
+            "name": "ID_Cliente",
+            "dataType": "int64",
+            "sourceColumn": "ID_Cliente"
+          },
+          {
+            "name": "Nombres",
+            "dataType": "string",
+            "sourceColumn": "Nombres"
+          },
+          {
+            "name": "Apellido1",
+            "dataType": "string",
+            "sourceColumn": "Apellido1"
+          },
+          {
+            "name": "Apellido2",
+            "dataType": "string",
+            "sourceColumn": "Apellido2"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Partition",
+            "dataView": "full",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = #\"SQL/Maykel;DW_VETMOVIL\",",
+                "    dbo_vw_DimensionCliente = Source{[Schema=\"dbo\",Item=\"vw_DimensionCliente\"]}[Data]",
+                "in",
+                "    dbo_vw_DimensionCliente"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "vw_DimensionMedicamento",
+        "columns": [
+          {
+            "name": "Nombre_Medicamento",
+            "dataType": "string",
+            "sourceColumn": "Nombre_Medicamento"
+          },
+          {
+            "name": "ID_Medicamento",
+            "dataType": "int64",
+            "sourceColumn": "ID_Medicamento"
+          },
+          {
+            "name": "Precio",
+            "dataType": "double",
+            "sourceColumn": "Precio"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Partition",
+            "dataView": "full",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = #\"SQL/Maykel;DW_VETMOVIL\",",
+                "    dbo_vw_DimensionMedicamento = Source{[Schema=\"dbo\",Item=\"vw_DimensionMedicamento\"]}[Data]",
+                "in",
+                "    dbo_vw_DimensionMedicamento"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "vw_FactVentas",
+        "columns": [
+          {
+            "name": "Cantidad",
+            "dataType": "int64",
+            "sourceColumn": "Cantidad"
+          },
+          {
+            "name": "IdTiempo",
+            "dataType": "int64",
+            "sourceColumn": "IdTiempo"
+          },
+          {
+            "name": "ID_Medicamento",
+            "dataType": "int64",
+            "sourceColumn": "ID_Medicamento"
+          },
+          {
+            "name": "ID_Cliente",
+            "dataType": "int64",
+            "sourceColumn": "ID_Cliente"
+          },
+          {
+            "name": "Total",
+            "dataType": "double",
+            "sourceColumn": "Total"
+          },
+          {
+            "name": "IdVenta",
+            "dataType": "int64",
+            "sourceColumn": "IdVenta"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Partition",
+            "dataView": "full",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = #\"SQL/Maykel;DW_VETMOVIL\",",
+                "    dbo_vw_FactVentas = Source{[Schema=\"dbo\",Item=\"vw_FactVentas\"]}[Data]",
+                "in",
+                "    dbo_vw_FactVentas"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "vw_DimensionTiempo",
+        "columns": [
+          {
+            "name": "IdTiempo",
+            "dataType": "int64",
+            "sourceColumn": "IdTiempo"
+          },
+          {
+            "name": "Fecha",
+            "dataType": "dateTime",
+            "sourceColumn": "Fecha"
+          },
+          {
+            "name": "Año",
+            "dataType": "int64",
+            "sourceColumn": "Año"
+          },
+          {
+            "name": "Mes",
+            "dataType": "int64",
+            "sourceColumn": "Mes"
+          },
+          {
+            "name": "Dia",
+            "dataType": "int64",
+            "sourceColumn": "Dia"
+          },
+          {
+            "name": "NombreMes",
+            "dataType": "string",
+            "sourceColumn": "NombreMes"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Partition",
+            "dataView": "full",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = #\"SQL/Maykel;DW_VETMOVIL\",",
+                "    dbo_vw_DimensionTiempo = Source{[Schema=\"dbo\",Item=\"vw_DimensionTiempo\"]}[Data]",
+                "in",
+                "    dbo_vw_DimensionTiempo"
+              ]
+            }
+          }
+        ]
+      }
+    ],
+    "relationships": [
+      {
+        "name": "567e7b43-84ef-40e5-a39a-9f45b6eda537",
+        "fromTable": "vw_FactVentas",
+        "fromColumn": "IdTiempo",
+        "toTable": "vw_DimensionTiempo",
+        "toColumn": "IdTiempo"
+      },
+      {
+        "name": "05925469-63a2-4b0e-8dc8-d1d5fd00e60e",
+        "fromTable": "vw_FactVentas",
+        "fromColumn": "ID_Medicamento",
+        "toTable": "vw_DimensionMedicamento",
+        "toColumn": "ID_Medicamento"
+      },
+      {
+        "name": "32af9d7c-0140-45a0-ae03-0839b6a91d76",
+        "fromTable": "vw_FactVentas",
+        "fromColumn": "ID_Cliente",
+        "toTable": "vw_DimensionCliente",
+        "toColumn": "ID_Cliente"
+      }
+    ],
+    "annotations": [
+      {
+        "name": "ClientCompatibilityLevel",
+        "value": "700"
+      }
+    ]
+  },
+  "id": "SemanticModel"
+}
